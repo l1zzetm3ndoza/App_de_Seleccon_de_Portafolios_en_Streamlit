@@ -1,9 +1,8 @@
-# ============================================================
-#  PORTFOLIO OPTIMIZER PRO
+
+#  PORTFOLIO OPTIMIZER LIZME
 #  Aplicación Interactiva de Selección de Portafolios
 #  Finanzas Computacionales & Algorithmic Trading
-# ============================================================
-
+# 
 import streamlit as st
 import yfinance as yf
 import pandas as pd
@@ -16,18 +15,18 @@ from scipy.stats import norm
 import warnings
 warnings.filterwarnings("ignore")
 
-# ─────────────────────────────────────────────
+#
 #  CONFIGURACIÓN GLOBAL DE PÁGINA
 # ─────────────────────────────────────────────
 st.set_page_config(
-    page_title="Portfolio Optimizer Pro",
-    page_icon="📈",
+    page_title="Portfolio Optimizer LIZME",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ─────────────────────────────────────────────
-#  CSS PERSONALIZADO  (tema oscuro académico)
+
+#  CSS PERSONALIZADO
 # ─────────────────────────────────────────────
 st.markdown("""
 <style>
@@ -216,15 +215,14 @@ html, body, [class*="css"] {
 """, unsafe_allow_html=True)
 
 
-# ─────────────────────────────────────────────
+
 #  HEADER PRINCIPAL
 # ─────────────────────────────────────────────
-st.markdown('<div class="main-title">📊 Portfolio Optimizer Pro</div>', unsafe_allow_html=True)
-st.markdown('<div class="subtitle">Administración de Inversiones · Frontera Eficiente · Backtest Cuantitativo</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-title"> Portfolio Optimizer LIZME</div>', unsafe_allow_html=True)
+st.markdown('<div class="subtitle">Administración de Inversiones · Frontera Eficiente · Backtest Cuantitativo| Lizzet Mendoza Esteban</div>', unsafe_allow_html=True)
 st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
 
 
-# ─────────────────────────────────────────────
 #  SESSION STATE (persistencia entre tabs)
 # ─────────────────────────────────────────────
 if "perfil" not in st.session_state:
@@ -245,19 +243,19 @@ if "vol_optima" not in st.session_state:
     st.session_state.vol_optima = None
 
 
-# ─────────────────────────────────────────────
 #  SIDEBAR
 # ─────────────────────────────────────────────
 with st.sidebar:
-    st.markdown("## 🎓 Acerca del Proyecto")
+    st.markdown("## Sobre del Proyecto")
     st.markdown("""
-    **Curso:** Finanzas Computacionales
-    **Módulo:** Algorithmic Trading
+    **Curso:** Finanzas Computacionales y Algorithmic Trading
+    **Profesor:** Dr. Oscar De La Torre Torres
+    **Por:** Lizzet Mendoza Esteban
     **Herramientas:** Python · Streamlit · yFinance · SciPy
     """)
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
 
-    st.markdown("### 📋 Metodología")
+    st.markdown("### Metodología")
     st.markdown("""
     1. **Perfilamiento** de riesgo
     2. **Selección** de activos (Yahoo Finance)
@@ -267,7 +265,7 @@ with st.sidebar:
     """)
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
 
-    st.markdown("### 📐 Técnicas Utilizadas")
+    st.markdown("### Técnicas Utilizadas")
     st.markdown("""
     - Optimización Media-Varianza
     - Simulación Monte Carlo
@@ -282,28 +280,25 @@ with st.sidebar:
     # Estado del perfil en sidebar
     if st.session_state.perfil:
         color_map = {"Conservador": "perfil-conservador", "Moderado": "perfil-moderado", "Agresivo": "perfil-agresivo"}
-        emoji_map = {"Conservador": "🛡️", "Moderado": "⚖️", "Agresivo": "🚀"}
+        emoji_map = {"Conservador": "", "Moderado": "", "Agresivo": ""}
         p = st.session_state.perfil
         st.markdown(f'<div class="perfil-card {color_map[p]}">{emoji_map[p]} Perfil: {p}</div>', unsafe_allow_html=True)
 
 
-# ═══════════════════════════════════════════════════
 #  TABS PRINCIPALES
 # ═══════════════════════════════════════════════════
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "🧭 Perfilamiento",
-    "📥 Selección de Activos",
-    "🎯 Frontera Eficiente",
-    "💼 Asignación de Activos",
-    "📉 Backtest Técnico"
+    " Perfilamiento",
+    " Selección de Activos",
+    " Frontera Eficiente",
+    " Asignación de Activos",
+    " Backtest Técnico"
 ])
 
-
-# ══════════════════════════════════════════════
 #  TAB 1 ── PERFILAMIENTO DEL INVERSIONISTA
 # ══════════════════════════════════════════════
 with tab1:
-    st.markdown('<div class="section-header">🧭 Perfilamiento del Inversionista</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header"> Perfilamiento de Inversionista</div>', unsafe_allow_html=True)
     st.markdown("""
     Responde el siguiente cuestionario para determinar tu **grado de aversión al riesgo**.
     El resultado definirá la composición óptima de tu portafolio.
@@ -377,7 +372,7 @@ with tab1:
 
         st.markdown("---")
 
-        if st.button("🔍 Calcular mi Perfil de Riesgo", use_container_width=True):
+        if st.button(" Calcular mi Perfil de Riesgo", use_container_width=True):
             def extract_score(resp):
                 import re
                 match = re.search(r'\((\d+) pts\)', resp)
@@ -394,21 +389,21 @@ with tab1:
                 st.session_state.perfil = "Agresivo"
 
     with col_info:
-        st.markdown('<div class="section-header">📊 Escala de Perfiles</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header"> Escala de Perfiles</div>', unsafe_allow_html=True)
 
         st.markdown("""
         <div class="metric-card">
-            <div class="label">🛡️ Conservador</div>
+            <div class="label"> Conservador</div>
             <div class="value" style="font-size:1.1rem; color:#81d4fa;">0 – 10 pts</div>
             <div class="sub">Capital safety > rendimiento. Renta fija y activos de baja volatilidad.</div>
         </div>
         <div class="metric-card">
-            <div class="label">⚖️ Moderado</div>
+            <div class="label"> Moderado</div>
             <div class="value" style="font-size:1.1rem; color:#aed581;">11 – 20 pts</div>
             <div class="sub">Balance entre seguridad y crecimiento. Mix de renta fija y variable.</div>
         </div>
         <div class="metric-card">
-            <div class="label">🚀 Agresivo</div>
+            <div class="label"> Agresivo</div>
             <div class="value" style="font-size:1.1rem; color:#ef9a9a;">21 – 30 pts</div>
             <div class="sub">Maximizar rendimiento. Alta exposición a renta variable y activos de riesgo.</div>
         </div>
@@ -420,7 +415,7 @@ with tab1:
             score = st.session_state.score_total
             p = st.session_state.perfil
             color_map = {"Conservador": "perfil-conservador", "Moderado": "perfil-moderado", "Agresivo": "perfil-agresivo"}
-            emoji_map = {"Conservador": "🛡️", "Moderado": "⚖️", "Agresivo": "🚀"}
+            emoji_map = {"Conservador": "", "Moderado": "", "Agresivo": ""}
             desc_map = {
                 "Conservador": "Tu perfil sugiere portafolios de **baja volatilidad** con énfasis en preservar capital. Se recomienda alta ponderación en activos defensivos.",
                 "Moderado": "Tu perfil acepta **volatilidad media**. Un portafolio diversificado balanceado entre crecimiento y estabilidad es lo ideal.",
@@ -460,28 +455,27 @@ with tab1:
             st.plotly_chart(fig_gauge, use_container_width=True)
 
 
-# ══════════════════════════════════════════════
 #  TAB 2 ── SELECCIÓN DE ACTIVOS
 # ══════════════════════════════════════════════
 with tab2:
-    st.markdown('<div class="section-header">📥 Selección de Activos</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header"> Selección de Activos</div>', unsafe_allow_html=True)
 
     col_cfg, col_tip = st.columns([2, 1])
     with col_cfg:
         tickers_input = st.text_input(
-            "🔎 Ingresa los tickers separados por coma (ej: AAPL, MSFT, AMZN, TSLA, GOOG)",
+            " Ingresa los tickers separados por coma (ej: AAPL, MSFT, AMZN, TSLA, GOOG)",
             value="AAPL, MSFT, AMZN, TSLA, NVDA"
         )
         col_p, col_i = st.columns(2)
         with col_p:
-            periodo = st.selectbox("📅 Período histórico", ["1y", "2y", "3y", "5y"], index=1)
+            periodo = st.selectbox(" Período histórico", ["1y", "2y", "3y", "5y"], index=1)
         with col_i:
-            intervalo = st.selectbox("⏱️ Intervalo", ["1d", "1wk", "1mo"], index=0)
+            intervalo = st.selectbox(" Intervalo", ["1d", "1wk", "1mo"], index=0)
 
     with col_tip:
         st.markdown("""
         <div class="metric-card">
-            <div class="label">💡 Ejemplos de tickers</div>
+            <div class="label"> Ejemplos de tickers</div>
             <div class="sub" style="text-align:left; line-height:1.8">
             🇺🇸 <b>US:</b> AAPL, MSFT, GOOG, AMZN<br>
             🇲🇽 <b>MX:</b> WALMEX.MX, CEMEX.MX<br>
@@ -491,10 +485,10 @@ with tab2:
         </div>
         """, unsafe_allow_html=True)
 
-    if st.button("📥 Descargar Datos", use_container_width=True):
+    if st.button(" Descargar Datos", use_container_width=True):
         tickers = [t.strip().upper() for t in tickers_input.split(",") if t.strip()]
         if len(tickers) < 2:
-            st.warning("⚠️ Ingresa al menos 2 activos para construir un portafolio.")
+            st.warning(" Ingresa al menos 2 activos para construir un portafolio.")
         else:
             with st.spinner("Descargando datos de Yahoo Finance..."):
                 try:
@@ -504,16 +498,16 @@ with tab2:
                     valid = [t for t in tickers if t in raw.columns]
 
                     if len(valid) < 2:
-                        st.error("❌ No se encontraron suficientes datos. Verifica los tickers.")
+                        st.error(" No se encontraron suficientes datos. Verifica los tickers.")
                     else:
                         st.session_state.data    = raw[valid]
                         st.session_state.returns = raw[valid].pct_change().dropna()
                         st.session_state.tickers = valid
                         if len(valid) < len(tickers):
-                            st.warning(f"⚠️ Tickers no encontrados: {set(tickers)-set(valid)}")
-                        st.success(f"✅ Datos descargados correctamente para: {', '.join(valid)}")
+                            st.warning(f" Tickers no encontrados: {set(tickers)-set(valid)}")
+                        st.success(f" Datos descargados correctamente para: {', '.join(valid)}")
                 except Exception as e:
-                    st.error(f"❌ Error al descargar datos: {e}")
+                    st.error(f" Error al descargar datos: {e}")
 
     if st.session_state.data is not None:
         data_raw = st.session_state.data
@@ -521,7 +515,7 @@ with tab2:
         tickers  = st.session_state.tickers
 
         st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-header">📈 Precios Históricos Normalizados (Base 100)</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header"> Precios Históricos Normalizados (Base 100)</div>', unsafe_allow_html=True)
 
         # Precios normalizados
         norm_data = (data_raw / data_raw.iloc[0]) * 100
@@ -546,7 +540,7 @@ with tab2:
         col_stats, col_corr = st.columns(2)
 
         with col_stats:
-            st.markdown('<div class="section-header">📊 Estadísticas de Rendimientos</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-header"> Estadísticas de Rendimientos</div>', unsafe_allow_html=True)
             stats = pd.DataFrame({
                 "Retorno Anual (%)":   (returns.mean() * 252 * 100).round(2),
                 "Volatilidad Anual (%)": (returns.std() * np.sqrt(252) * 100).round(2),
@@ -565,7 +559,7 @@ with tab2:
             )
 
         with col_corr:
-            st.markdown('<div class="section-header">🔗 Matriz de Correlaciones</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-header"> Matriz de Correlaciones</div>', unsafe_allow_html=True)
             corr = returns.corr().round(2)
             fig_corr = px.imshow(
                 corr, text_auto=True, aspect="auto",
@@ -582,7 +576,7 @@ with tab2:
             st.plotly_chart(fig_corr, use_container_width=True)
 
         # Distribución de rendimientos
-        st.markdown('<div class="section-header">📉 Distribución de Rendimientos Diarios</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header"> Distribución de Rendimientos Diarios</div>', unsafe_allow_html=True)
         fig_dist = go.Figure()
         for i, t in enumerate(tickers):
             fig_dist.add_trace(go.Histogram(
@@ -600,23 +594,21 @@ with tab2:
         )
         st.plotly_chart(fig_dist, use_container_width=True)
 
-
-# ══════════════════════════════════════════════
 #  TAB 3 ── FRONTERA EFICIENTE
 # ══════════════════════════════════════════════
 with tab3:
-    st.markdown('<div class="section-header">🎯 Frontera Eficiente de Markowitz</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header"> Frontera Eficiente de Markowitz</div>', unsafe_allow_html=True)
 
     if st.session_state.returns is None:
-        st.info("ℹ️ Primero descarga los datos en la pestaña **📥 Selección de Activos**.")
+        st.info(" Primero descarga los datos en la pestaña ** Selección de Activos**.")
     else:
         returns  = st.session_state.returns
         tickers  = st.session_state.tickers
 
         col_cfg2, col_run = st.columns([2, 1])
         with col_cfg2:
-            n_sim = st.slider("🔢 Número de portafolios simulados (Monte Carlo)", 500, 5000, 2000, 500)
-            rf    = st.number_input("📌 Tasa libre de riesgo anual (%)", value=4.5, step=0.5) / 100
+            n_sim = st.slider(" Número de portafolios simulados (Monte Carlo)", 500, 5000, 2000, 500)
+            rf    = st.number_input(" Tasa libre de riesgo anual (%)", value=4.5, step=0.5) / 100
         with col_run:
             st.markdown("""
             <div class="metric-card">
@@ -624,19 +616,19 @@ with tab3:
                 <div class="sub" style="text-align:left; line-height:1.8">
                 Simulamos <b>N portafolios aleatorios</b> y calculamos su retorno/volatilidad esperada.<br><br>
                 Luego optimizamos con <b>scipy.minimize</b> para encontrar:<br>
-                ✅ Máximo Sharpe Ratio<br>
-                🛡️ Mínima Varianza Global
+                 Máximo Sharpe Ratio<br>
+                 Mínima Varianza Global
                 </div>
             </div>
             """, unsafe_allow_html=True)
 
-        if st.button("⚙️ Calcular Frontera Eficiente", use_container_width=True):
+        if st.button(" Calcular Frontera Eficiente", use_container_width=True):
             with st.spinner("Simulando portafolios y optimizando..."):
                 n  = len(tickers)
                 mu = returns.mean().values * 252
                 cov= returns.cov().values  * 252
 
-                # ── Monte Carlo ──
+                # Monte Carlo
                 ret_sim, vol_sim, sharpe_sim, weights_sim = [], [], [], []
                 np.random.seed(42)
                 for _ in range(n_sim):
@@ -651,7 +643,7 @@ with tab3:
                 vol_sim    = np.array(vol_sim)
                 sharpe_sim = np.array(sharpe_sim)
 
-                # ── Optimización: Máximo Sharpe ──
+                #  Optimización: Máximo Sharpe
                 def neg_sharpe(w):
                     r = np.dot(w, mu)
                     v = np.sqrt(w @ cov @ w)
@@ -668,7 +660,7 @@ with tab3:
                 v_sharpe = np.sqrt(w_sharpe @ cov @ w_sharpe)
                 s_sharpe = (r_sharpe - rf) / v_sharpe
 
-                # ── Optimización: Mínima Varianza ──
+                #  Optimización: Mínima Varianza
                 def portfolio_vol(w):
                     return np.sqrt(w @ cov @ w)
 
@@ -688,7 +680,7 @@ with tab3:
                 st.session_state.mu             = mu
                 st.session_state.cov            = cov
 
-                # ── Gráfica Frontera ──
+                #  Gráfica Frontera
                 fig_ef = go.Figure()
 
                 # Nube de portafolios
@@ -711,7 +703,7 @@ with tab3:
                     x=[v_sharpe * 100], y=[r_sharpe * 100],
                     mode='markers+text',
                     marker=dict(size=18, color='#ffd700', symbol='star', line=dict(color='white', width=2)),
-                    name=f'⭐ Máx Sharpe ({s_sharpe:.2f})',
+                    name=f' Máx Sharpe ({s_sharpe:.2f})',
                     text=['Máx Sharpe'], textposition='top right',
                     textfont=dict(color='#ffd700', size=11)
                 ))
@@ -721,7 +713,7 @@ with tab3:
                     x=[v_minvol * 100], y=[r_minvol * 100],
                     mode='markers+text',
                     marker=dict(size=14, color='#4fc3f7', symbol='diamond', line=dict(color='white', width=2)),
-                    name=f'💎 Mín Varianza',
+                    name=f' Mín Varianza',
                     text=['Mín Var'], textposition='top right',
                     textfont=dict(color='#4fc3f7', size=11)
                 ))
@@ -737,8 +729,8 @@ with tab3:
                 )
                 st.plotly_chart(fig_ef, use_container_width=True)
 
-                # ── Comparativo de carteras ──
-                st.markdown('<div class="section-header">📊 Portafolios Clave</div>', unsafe_allow_html=True)
+                #  Comparativo de carteras
+                st.markdown('<div class="section-header"> Portafolios Clave</div>', unsafe_allow_html=True)
                 c1, c2, c3 = st.columns(3)
 
                 def fmt_metric(label, value, sub=""):
@@ -750,20 +742,20 @@ with tab3:
                     </div>"""
 
                 with c1:
-                    st.markdown("**⭐ Máximo Sharpe Ratio**")
+                    st.markdown("** Máximo Sharpe Ratio**")
                     st.markdown(fmt_metric("Retorno Esperado", f"{r_sharpe*100:.2f}%", "Anualizado"), unsafe_allow_html=True)
                     st.markdown(fmt_metric("Volatilidad", f"{v_sharpe*100:.2f}%", "Anualizada"), unsafe_allow_html=True)
                     st.markdown(fmt_metric("Sharpe Ratio", f"{s_sharpe:.3f}", f"rf = {rf*100:.1f}%"), unsafe_allow_html=True)
 
                 with c2:
-                    st.markdown("**💎 Mínima Varianza**")
+                    st.markdown("** Mínima Varianza**")
                     st.markdown(fmt_metric("Retorno Esperado", f"{r_minvol*100:.2f}%", "Anualizado"), unsafe_allow_html=True)
                     st.markdown(fmt_metric("Volatilidad", f"{v_minvol*100:.2f}%", "Anualizada"), unsafe_allow_html=True)
                     s_mv = (r_minvol - rf) / v_minvol
                     st.markdown(fmt_metric("Sharpe Ratio", f"{s_mv:.3f}", f"rf = {rf*100:.1f}%"), unsafe_allow_html=True)
 
                 with c3:
-                    st.markdown("**📊 Portafolio Equi-Ponderado**")
+                    st.markdown("** Portafolio Equi-Ponderado**")
                     w_eq = np.ones(n) / n
                     r_eq = np.dot(w_eq, mu)
                     v_eq = np.sqrt(w_eq @ cov @ w_eq)
@@ -772,8 +764,8 @@ with tab3:
                     st.markdown(fmt_metric("Volatilidad", f"{v_eq*100:.2f}%", "Anualizada"), unsafe_allow_html=True)
                     st.markdown(fmt_metric("Sharpe Ratio", f"{s_eq:.3f}", f"rf = {rf*100:.1f}%"), unsafe_allow_html=True)
 
-                # ── Pesos Máximo Sharpe ──
-                st.markdown('<div class="section-header">⚖️ Pesos · Portafolio Máximo Sharpe</div>', unsafe_allow_html=True)
+                # Pesos Máximo Sharpe
+                st.markdown('<div class="section-header"> Pesos · Portafolio Máximo Sharpe</div>', unsafe_allow_html=True)
                 df_pesos = pd.DataFrame({
                     "Activo": tickers,
                     "Peso (%)": (w_sharpe * 100).round(2),
@@ -783,16 +775,15 @@ with tab3:
                 st.dataframe(df_pesos.set_index("Activo"), use_container_width=True)
 
 
-# ══════════════════════════════════════════════
 #  TAB 4 ── ASIGNACIÓN DE ACTIVOS
 # ══════════════════════════════════════════════
 with tab4:
-    st.markdown('<div class="section-header">💼 Asignación de Activos y Análisis de Riesgo</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header"> Asignación de Activos y Análisis de Riesgo</div>', unsafe_allow_html=True)
 
     if st.session_state.pesos_optimos is None:
-        st.info("ℹ️ Primero calcula la **Frontera Eficiente** en la pestaña anterior.")
+        st.info(" Primero calcula la **Frontera Eficiente** en la pestaña anterior.")
     elif st.session_state.perfil is None:
-        st.info("ℹ️ Primero completa el **Perfilamiento** en la primera pestaña.")
+        st.info(" Primero completa el **Perfilamiento** en la primera pestaña.")
     else:
         tickers = st.session_state.tickers
         mu      = st.session_state.mu
@@ -802,7 +793,7 @@ with tab4:
         perfil    = st.session_state.perfil
         returns   = st.session_state.returns
 
-        # ── Ajuste de pesos según perfil ──
+        # Ajuste de pesos según perfil 
         alpha_map = {"Conservador": 0.2, "Moderado": 0.6, "Agresivo": 1.0}
         alpha = alpha_map[perfil]
         n     = len(tickers)
@@ -818,7 +809,7 @@ with tab4:
         s_perfil = (r_perfil - st.session_state.get("rf", 0.045)) / v_perfil
 
         # VaR
-        inversion = st.number_input("💵 Monto de inversión (USD)", value=10_000, step=1_000, min_value=100)
+        inversion = st.number_input(" Monto de inversión (USD)", value=10_000, step=1_000, min_value=100)
         ret_port_series = (st.session_state.returns @ w_perfil)
 
         VaR_95  = -np.percentile(ret_port_series, 5)  * inversion
@@ -826,7 +817,7 @@ with tab4:
         CVaR_95 = -ret_port_series[ret_port_series <= -VaR_95/inversion].mean() * inversion
 
         color_map2 = {"Conservador": "#81d4fa", "Moderado": "#aed581", "Agresivo": "#ef9a9a"}
-        emoji_map  = {"Conservador": "🛡️", "Moderado": "⚖️", "Agresivo": "🚀"}
+        emoji_map  = {"Conservador": "", "Moderado": "", "Agresivo": ""}
         p_color = color_map2[perfil]
 
         clase_css = {"Conservador": "perfil-conservador", "Moderado": "perfil-moderado", "Agresivo": "perfil-agresivo"}[perfil]
@@ -839,8 +830,8 @@ with tab4:
         }
         st.info(f"{emoji_map[perfil]} **Perfil {perfil}** · {desc[perfil]}")
 
-        # ── Métricas ──
-        st.markdown('<div class="section-header">📊 Métricas del Portafolio Personalizado</div>', unsafe_allow_html=True)
+        # Métricas
+        st.markdown('<div class="section-header"> Métricas del Portafolio Personalizado</div>', unsafe_allow_html=True)
         c1, c2, c3, c4 = st.columns(4)
         metrics = [
             (c1, "Retorno Esperado", f"{r_perfil*100:.2f}%", "Anualizado"),
@@ -878,7 +869,7 @@ with tab4:
         col_pie, col_bar = st.columns(2)
 
         with col_pie:
-            st.markdown('<div class="section-header">🥧 Composición del Portafolio</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-header"> Composición del Portafolio</div>', unsafe_allow_html=True)
             colors_pal = ['#4fc3f7','#aed581','#ef9a9a','#ffd54f','#ce93d8','#80cbc4','#ffcc02','#f48fb1']
             fig_pie = go.Figure(go.Pie(
                 labels=tickers,
@@ -923,8 +914,8 @@ with tab4:
             )
             st.plotly_chart(fig_bar, use_container_width=True)
 
-        # ── Tabla de asignación ──
-        st.markdown('<div class="section-header">📋 Tabla Detallada de Asignación</div>', unsafe_allow_html=True)
+        # Tabla de asignación
+        st.markdown('<div class="section-header"> Tabla Detallada de Asignación</div>', unsafe_allow_html=True)
         df_asig = pd.DataFrame({
             "Activo": tickers,
             "Peso (%)": (w_perfil * 100).round(2),
@@ -935,8 +926,8 @@ with tab4:
         }).sort_values("Peso (%)", ascending=False)
         st.dataframe(df_asig.set_index("Activo"), use_container_width=True)
 
-        # ── Distribución del portafolio ──
-        st.markdown('<div class="section-header">📉 Distribución de Rendimientos del Portafolio</div>', unsafe_allow_html=True)
+        # Distribución del portafolio
+        st.markdown('<div class="section-header"> Distribución de Rendimientos del Portafolio</div>', unsafe_allow_html=True)
         ret_port = (returns @ w_perfil)
         fig_ret = go.Figure()
         fig_ret.add_trace(go.Histogram(
@@ -960,22 +951,21 @@ with tab4:
         st.plotly_chart(fig_ret, use_container_width=True)
 
 
-# ══════════════════════════════════════════════
-#  TAB 5 ── BACKTEST CON ANÁLISIS TÉCNICO
+#  TAB 5 ── BACKTEST CON ANÁLISIS
 # ══════════════════════════════════════════════
 with tab5:
-    st.markdown('<div class="section-header">📉 Backtest con Análisis Técnico</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header"> Backtest con Análisis Técnico</div>', unsafe_allow_html=True)
 
     if st.session_state.data is None:
-        st.info("ℹ️ Primero descarga los datos en la pestaña **📥 Selección de Activos**.")
+        st.info(" Primero descarga los datos en la pestaña ** Selección de Activos**.")
     else:
         data_raw = st.session_state.data
         tickers  = st.session_state.tickers
 
         col_bt1, col_bt2 = st.columns([1, 2])
         with col_bt1:
-            ticker_bt = st.selectbox("📌 Selecciona el activo a analizar", tickers)
-            estrategia = st.selectbox("🧮 Estrategia de análisis técnico", [
+            ticker_bt = st.selectbox(" Selecciona el activo a analizar", tickers)
+            estrategia = st.selectbox(" Estrategia de análisis técnico", [
                 "Bandas de Bollinger",
                 "RSI (Relative Strength Index)",
                 "Cruce de Medias Móviles (EMA)"
@@ -992,12 +982,12 @@ with tab5:
                 ema_corta = st.slider("EMA corta (períodos)", 5, 30, 10)
                 ema_larga = st.slider("EMA larga (períodos)", 20, 100, 50)
 
-            capital_bt = st.number_input("💰 Capital inicial ($)", value=10_000, step=1_000, min_value=100)
+            capital_bt = st.number_input(" Capital inicial ($)", value=10_000, step=1_000, min_value=100)
 
         with col_bt2:
             st.markdown("""
             <div class="metric-card" style="text-align:left">
-                <div class="label">🎓 Metodología de Backtesting</div>
+                <div class="label"> Metodología de Backtesting</div>
                 <div class="sub" style="line-height:2">
                 <b>Bandas de Bollinger:</b> Compra cuando el precio toca la banda inferior (sobreventa); vende cuando toca la banda superior (sobrecompra).<br>
                 <b>RSI:</b> Oscilador de momentum. Compra cuando RSI < umbral bajo; vende cuando RSI > umbral alto.<br>
@@ -1006,12 +996,12 @@ with tab5:
             </div>
             """, unsafe_allow_html=True)
 
-        if st.button("▶️ Ejecutar Backtest", use_container_width=True):
+        if st.button(" Ejecutar Backtest", use_container_width=True):
             data = data_raw[[ticker_bt]].copy()
             data.columns = ['Close']
             data = data.dropna()
 
-            # ──── Calcular señales según estrategia ────
+            # Calcular señales según estrategia
             if estrategia == "Bandas de Bollinger":
                 data['MA']    = data['Close'].rolling(bb_window).mean()
                 data['STD']   = data['Close'].rolling(bb_window).std()
@@ -1043,7 +1033,7 @@ with tab5:
 
             data = data.dropna()
 
-            # ──── Simular portafolio ────
+            # Simular portafolio:
             saldos = pd.DataFrame(index=data.index)
             saldos['Pos'] = data['Buy'] - data['Sell']
             saldos['Pos'] = saldos['Pos'].clip(lower=0)
@@ -1060,7 +1050,7 @@ with tab5:
             # Buy & Hold benchmark
             bh = (data['Close'] / data['Close'].iloc[0]) * 100
 
-            # ──── Métricas de backtest ────
+            # Métricas de backtest:
             ret_total  = (portfolio['Total'].iloc[-1] - capital_bt) / capital_bt
             ret_bh     = (data['Close'].iloc[-1] - data['Close'].iloc[0]) / data['Close'].iloc[0]
             volatilidad = portfolio['Returns'].std() * np.sqrt(252)
@@ -1068,7 +1058,7 @@ with tab5:
             n_trades   = int(data['Buy'].sum() + data['Sell'].sum())
             sharpe_bt  = (portfolio['Returns'].mean() * 252) / (portfolio['Returns'].std() * np.sqrt(252) + 1e-10)
 
-            # ──── Gráfica subplots ────
+            # Gráfica subplots:
             rows = 3
             if estrategia == "Bandas de Bollinger":
                 fig_bt = make_subplots(rows=3, cols=1, shared_xaxes=True,
@@ -1162,8 +1152,8 @@ with tab5:
 
             st.plotly_chart(fig_bt, use_container_width=True)
 
-            # ──── Métricas de backtest ────
-            st.markdown('<div class="section-header">📊 Resumen del Backtest</div>', unsafe_allow_html=True)
+            # Métricas de backtest
+            st.markdown('<div class="section-header"> Resumen del Backtest</div>', unsafe_allow_html=True)
             mc1, mc2, mc3 = st.columns(3)
             with mc1:
                 color_ret = "#aed581" if ret_total >= 0 else "#ef9a9a"
@@ -1209,17 +1199,17 @@ with tab5:
             color_alpha = "#aed581" if alpha_exc >= 0 else "#ef9a9a"
             st.markdown(f"""
             <div class="metric-card" style="margin-top:0.5rem">
-                <div class="label">🏆 Alpha vs Buy & Hold</div>
+                <div class="label"> Alpha vs Buy & Hold</div>
                 <div class="value" style="color:{color_alpha}">{alpha_exc*100:+.2f}%</div>
                 <div class="sub">Rendimiento excedente de la estrategia activa frente al benchmark pasivo</div>
             </div>""", unsafe_allow_html=True)
 
-        # ── Nota metodológica ──
-        with st.expander("📚 Nota Metodológica — Análisis Técnico como herramienta actuarial"):
+        # Nota metodológica:
+        with st.expander(" Nota — Análisis como herramienta actuarial"):
             st.markdown("""
             ### ¿Por qué análisis técnico?
 
-            Desde la perspectiva de la **Ciencia de Datos y la Actuaría**, las reglas de análisis técnico son funciones de decisión cerradas (deterministas) derivadas de la distribución histórica de precios. Su utilidad radica en:
+            Como lo vimos desde las clases y desde la perspectiva de la **Ciencia de Datos y la Actuaría**, las reglas de análisis técnico son funciones de decisión cerradas (deterministas) derivadas de la distribución histórica de precios. Su utilidad radica en:
 
             1. **Bandas de Bollinger** — Basadas en la distribución Normal: asumen que el precio oscila dentro de ±2σ alrededor de su media móvil. Una ruptura fuera de las bandas es estadísticamente *improbable* (≈5% bajo normalidad), lo que genera una señal contrarian.
 
@@ -1227,7 +1217,11 @@ with tab5:
 
             3. **Cruce de EMAs** — Filtro de tendencia. Las medias exponenciales dan más peso a observaciones recientes, capturando cambios de régimen en la tendencia. El Golden Cross / Death Cross son señales de cambio de tendencia estructural.
 
-            > **Limitación importante:** El análisis técnico asume que patrones históricos se repiten. No garantiza rendimientos futuros. El backtest presentado asume costos de transacción de 0.1% por operación y no considera slippage ni liquidez.
+            > **Importante:** El análisis técnico asume que patrones históricos se repiten. No garantiza rendimientos futuros. El backtest presentado asume costos de transacción de 0.1% por operación y no considera slippage ni liquidez.
+            
+            >**AGRADECIMIENTO:** A las notas del Dr. Oscar De La Torre, sus clases y su plataforma. Cualquier duda y/o aclaración: mendozalizzet7@gmail.com
+            
+            > La app es con fines académicos, espero haya sido de su agrado. :)
             """)
 
 
