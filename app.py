@@ -248,10 +248,10 @@ if "vol_optima" not in st.session_state:
 with st.sidebar:
     st.markdown("## Sobre del Proyecto")
     st.markdown("""
-    **Curso:** Finanzas Computacionales y Algorithmic Trading
-    **Profesor:** Dr. Oscar De La Torre Torres
-    **Por:** Lizzet Mendoza Esteban
-    **Herramientas:** Python · Streamlit · yFinance · SciPy
+    -**Curso:** Finanzas Computacionales y Algorithmic Trading
+    -**Profesor:** Dr. Oscar De La Torre Torres
+    -**Por:** Lizzet Mendoza Esteban
+    -**Herramientas:** Python · Streamlit · yFinance · SciPy
     """)
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
 
