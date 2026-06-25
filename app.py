@@ -612,7 +612,7 @@ with tab3:
         with col_run:
             st.markdown("""
             <div class="metric-card">
-                <div class="label">📐 Metodología</div>
+                <div class="label"> Metodología</div>
                 <div class="sub" style="text-align:left; line-height:1.8">
                 Simulamos <b>N portafolios aleatorios</b> y calculamos su retorno/volatilidad esperada.<br><br>
                 Luego optimizamos con <b>scipy.minimize</b> para encontrar:<br>
@@ -625,8 +625,9 @@ with tab3:
         if st.button(" Calcular Frontera Eficiente", use_container_width=True):
             with st.spinner("Simulando portafolios y optimizando..."):
                 n  = len(tickers)
-                mu = returns.mean().values * 252
-                cov= returns.cov().values  * 252
+            #Parametros del portafolio
+                mu = returns.mean().values * 252 #retornos anualizados
+                cov= returns.cov().values  * 252 #Matriz de covarianza anualizada
 
                 # Monte Carlo
                 ret_sim, vol_sim, sharpe_sim, weights_sim = [], [], [], []
@@ -810,6 +811,7 @@ with tab4:
 
         # VaR
         inversion = st.number_input(" Monto de inversión (USD)", value=10_000, step=1_000, min_value=100)
+        ##----
         ret_port_series = (st.session_state.returns @ w_perfil)
 
         VaR_95  = -np.percentile(ret_port_series, 5)  * inversion
@@ -1000,7 +1002,7 @@ with tab5:
             data = data_raw[[ticker_bt]].copy()
             data.columns = ['Close']
             data = data.dropna()
-
+##-------
             # Calcular señales según estrategia
             if estrategia == "Bandas de Bollinger":
                 data['MA']    = data['Close'].rolling(bb_window).mean()
@@ -1033,7 +1035,7 @@ with tab5:
 
             data = data.dropna()
 
-            # Simular portafolio:
+     # Simular portafolio:
             saldos = pd.DataFrame(index=data.index)
             saldos['Pos'] = data['Buy'] - data['Sell']
             saldos['Pos'] = saldos['Pos'].clip(lower=0)
